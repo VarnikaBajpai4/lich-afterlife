@@ -1,0 +1,2 @@
+# Same bytes on Windows and macOS, so soul checksums match on every machine.
+* text=auto eol=lf
