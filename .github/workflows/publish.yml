@@ -1,0 +1,147 @@
+name: publish
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "revivals/**"
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      # Keeps the default credentials, which the catalogue push needs.
+      - name: Check out lich-afterlife
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: afterlife
+
+      - name: Read lich.ref
+        id: ref
+        working-directory: afterlife
+        run: |
+          sha="$(head -n 1 lich.ref)"
+          if ! printf '%s' "$sha" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "lich.ref must hold 40 lower-case hex characters" >&2
+            exit 1
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - name: Check out lich
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Pratham2994/lich
+          ref: ${{ steps.ref.outputs.sha }}
+          path: lich
+          token: ${{ secrets.LICH_READ_TOKEN }}
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # 11.5.1 is the first npm release with OIDC trusted publishing.
+      - name: Require npm 11.5.1 or newer
+        run: |
+          v="$(npm --version)"
+          lowest="$(printf '%s\n' 11.5.1 "$v" | sort -V | head -n 1)"
+          if [ "$lowest" != "11.5.1" ]; then
+            echo "npm $v is older than 11.5.1" >&2
+            exit 1
+          fi
+
+      - name: Build lich core
+        working-directory: lich
+        run: |
+          npm ci
+          npx tsc -b packages/core/tsconfig.build.json
+
+      # Publishes versions of packages that already exist on npm, with no
+      # token, so trusted publishing applies. New packages are passed on.
+      - name: Publish existing packages
+        id: existing
+        working-directory: afterlife
+        run: |
+          new_dirs=""
+          for manifest in revivals/*/source/package.json; do
+            [ -f "$manifest" ] || continue
+            dir="$(dirname "$manifest")"
+            name="$(node -p 'require(process.argv[1]).name' "./$manifest")"
+            version="$(node -p 'require(process.argv[1]).version' "./$manifest")"
+
+            rc=0
+            out="$(npm view "$name@$version" version 2> npm-err.txt)" || rc=$?
+            if [ "$rc" -ne 0 ] && ! grep -q E404 npm-err.txt; then
+              cat npm-err.txt >&2
+              exit 1
+            fi
+            if [ "$rc" -eq 0 ] && [ -n "$out" ]; then
+              echo "$name@$version is already published"
+              continue
+            fi
+
+            rc=0
+            out="$(npm view "$name" name 2> npm-err.txt)" || rc=$?
+            if [ "$rc" -ne 0 ] && ! grep -q E404 npm-err.txt; then
+              cat npm-err.txt >&2
+              exit 1
+            fi
+            if [ "$rc" -eq 0 ] && [ -n "$out" ]; then
+              echo "publishing $name@$version"
+              (cd "$dir" && npm publish --provenance --access public)
+            else
+              echo "$name is new and needs a token for its first publish"
+              new_dirs="$new_dirs$dir"$'\n'
+            fi
+          done
+          rm -f npm-err.txt
+          delim="EOF_$(od -An -N8 -tx1 /dev/urandom | tr -d ' \n')"
+          {
+            echo "new_dirs<<$delim"
+            printf '%s' "$new_dirs"
+            echo "$delim"
+          } >> "$GITHUB_OUTPUT"
+
+      # npm can attach a trusted publisher only to a package that exists, so
+      # the first publish of each package uses NPM_TOKEN.
+      - name: Publish new packages
+        if: ${{ steps.existing.outputs.new_dirs != '' }}
+        working-directory: afterlife
+        env:
+          NEW_DIRS: ${{ steps.existing.outputs.new_dirs }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          while IFS= read -r dir; do
+            [ -n "$dir" ] || continue
+            echo "first publish from $dir"
+            (cd "$dir" && npm publish --provenance --access public)
+          done <<< "$NEW_DIRS"
+
+      - name: Build catalogue
+        working-directory: afterlife
+        run: node scripts/build-catalogue.mjs
+
+      - name: Commit catalogue
+        working-directory: afterlife
+        run: |
+          git add catalogue/
+          if git diff --cached --quiet; then
+            echo "catalogue is unchanged"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Rebuild catalogue [skip ci]"
+          git push origin HEAD:main
