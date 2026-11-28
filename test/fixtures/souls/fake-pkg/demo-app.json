@@ -1,0 +1,39 @@
+{
+  "formatVersion": 1,
+  "package": "fake-pkg",
+  "version": "0.9.0",
+  "integrity": "sha512-LwKnLeAtxh6DnnAKWfMfaTKznoBltaQQ4fs6wfkzYs1eI8LXLi0jZvQwVeY8Ez6/foKlkEInNM6fIJkyfE2DGg==",
+  "env": {
+    "node": "22.12.0",
+    "platform": "linux",
+    "locale": "en-GB",
+    "timeZone": "Europe/London"
+  },
+  "source": {
+    "kind": "local"
+  },
+  "mocked": false,
+  "recorder": {
+    "name": "lich-recorder",
+    "version": "0.0.0"
+  },
+  "calls": [
+    {
+      "kind": "call",
+      "exportPath": [],
+      "args": [
+        {
+          "t": "string",
+          "v": "world"
+        }
+      ],
+      "result": {
+        "t": "string",
+        "v": "hello world"
+      }
+    }
+  ],
+  "valueTable": {},
+  "notProvable": [],
+  "checksum": "fe3b5224160ad4f54bd1736ab9e9989e1f4947a34509a83b801737670c10bd35"
+}

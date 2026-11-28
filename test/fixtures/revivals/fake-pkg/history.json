@@ -1,0 +1,13 @@
+{
+  "versions": [
+    { "version": "1.0.0", "fixes": "0.9.0" }
+  ],
+  "deadReasons": [
+    {
+      "kind": "deprecated",
+      "versions": [
+        { "version": "0.9.0", "message": "fake-pkg is no longer maintained" }
+      ]
+    }
+  ]
+}
