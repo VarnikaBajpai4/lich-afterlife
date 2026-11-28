@@ -116,7 +116,7 @@ Parallel work: task 1 runs first. Tasks 2, 3 and 4 can then run in parallel, bec
     - Commit "Add end-to-end test for scripts" and push.
     - _Requirements: 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 11.9_
 
-- [-] 6. Final check, review and push
+- [x] 6. Final check, review and push
   - Run `npm test` once. If it fails, fix the cause in the owning file and run it one more time at most. Never loop it. A run that only times out is machine load: report it and change no code.
   - Read `git diff main...HEAD` and remove anything the tasks did not ask for. Confirm the diff has no secret or token value, nothing under `../lich` changed (`git -C ../lich status --short` lists no tracked change), every `uses:` line has a 40-character SHA and version comment, and `lich.ref` equals `git -C ../lich rev-parse HEAD`.
   - If anything changed, commit "Tidy afterlife-core scripts and tests" and run `git push -u origin p2/afterlife-core`. Open no pull request, then stop.
