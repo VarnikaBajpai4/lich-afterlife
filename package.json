@@ -6,6 +6,6 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test \"test/*.test.mjs\""
   }
 }

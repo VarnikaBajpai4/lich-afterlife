@@ -19,9 +19,9 @@ Parallel work: task 1 runs first. Tasks 2, 3 and 4 can then run in parallel, bec
 
 ## Tasks
 
-- [ ] 1. Add the root package, lich.ref and the shared helper module
+- [x] 1. Add the root package, lich.ref and the shared helper module
   - Files owned: `package.json`, `lich.ref`, `scripts/lib.mjs`.
-  - `package.json`: `"name": "lich-afterlife"`, `"private": true`, `"type": "module"`, `"engines": { "node": ">=22.12" }`, `"scripts": { "test": "node --test test/" }`. No `dependencies` or `devDependencies` key.
+  - `package.json`: `"name": "lich-afterlife"`, `"private": true`, `"type": "module"`, `"engines": { "node": ">=22.12" }`, `"scripts": { "test": "node --test \"test/*.test.mjs\"" }`. No `dependencies` or `devDependencies` key.
   - `lich.ref`: the output of `git -C ../lich rev-parse HEAD`, which is 40 lower-case hex characters, followed by one `\n`.
   - `scripts/lib.mjs` exports:
     - `loadCore()`: builds `resolve(process.env.LICH_DIR ?? "../lich", "packages/core/dist/index.js")` against the cwd and returns `await import(pathToFileURL(path).href)`. On any error it prints exactly `cannot load @lich/core from <absolute path>: build it with npx tsc -b packages/core/tsconfig.build.json` to stderr and calls `process.exit(1)`.
@@ -35,7 +35,7 @@ Parallel work: task 1 runs first. Tasks 2, 3 and 4 can then run in parallel, bec
   - Commit "Add root package, lich.ref and script helpers" and push.
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 7.1, 7.3, 11.1_
 
-- [ ] 2. Write the check script
+- [x] 2. Write the check script
   - Files owned: `scripts/check-revival.mjs`. Import helpers from `./lib.mjs`.
   - With no argument, print `usage: node scripts/check-revival.mjs <package>` and exit with code 1. Load Core with `loadCore()`.
   - Collect Failure_Lines (`<repo-relative file>: <rule>`) in a list, print them all to stderr at the end, and exit with 0 if the list is empty and 1 otherwise. Every check runs even after an earlier one fails. A check is skipped only when it needs a value an earlier check could not produce.
@@ -51,7 +51,7 @@ Parallel work: task 1 runs first. Tasks 2, 3 and 4 can then run in parallel, bec
   - Commit "Add revival check script" and push.
   - _Requirements: 1.1, 1.3, 1.5, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 4.1, 4.2, 4.3, 4.4, 4.5, 5.1, 5.2, 5.3, 5.4_
 
-- [ ] 3. Write the catalogue script
+- [x] 3. Write the catalogue script
   - Files owned: `scripts/build-catalogue.mjs`. Import helpers from `./lib.mjs`.
   - Define `const ALIVE_THRESHOLD = 1;` at the top with a one-line comment saying the soul pile spec may raise it.
   - Build stage, all in memory. For each directory in `revivals/` in code-unit name order, skipping plain files:
@@ -70,7 +70,7 @@ Parallel work: task 1 runs first. Tasks 2, 3 and 4 can then run in parallel, bec
   - Commit "Add catalogue build script" and push.
   - _Requirements: 1.2, 1.4, 1.6, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 7.1, 7.2, 7.3, 7.4_
 
-- [ ] 4. Write the check and publish workflows
+- [x] 4. Write the check and publish workflows
   - Files owned: `.github/workflows/check-revival.yml`, `.github/workflows/publish.yml`.
   - Look up full SHAs first, using the latest major release tag of each action: `git ls-remote --tags https://github.com/actions/checkout` and `git ls-remote --tags https://github.com/actions/setup-node`. For an annotated tag, use the peeled `^{}` SHA. Write each `uses:` line as `actions/checkout@<40-char sha> # vX.Y.Z`. Use no other third-party action.
   - Security rules for both files: `${{ secrets.X }}` appears only in `with:` or step `env:`, never inside a `run:` body. Event values, package names, versions and `lich.ref` reach the shell only through `env:` and quoted variables. Lich is checked out from `Pratham2994/lich` into `lich/` with `ref` set to the SHA from `lich.ref`, `token: ${{ secrets.LICH_READ_TOKEN }}` and `persist-credentials: false`. The repo itself is checked out into `afterlife/`, and every script step uses `working-directory: afterlife`.
@@ -90,8 +90,8 @@ Parallel work: task 1 runs first. Tasks 2, 3 and 4 can then run in parallel, bec
   - Commit "Add check and publish workflows" and push.
   - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9, 9.10, 10.1, 10.2, 10.3_
 
-- [ ] 5. Add the fixture and the end-to-end test
-  - [ ] 5.1 Create the committed fixture
+- [x] 5. Add the fixture and the end-to-end test
+  - [x] 5.1 Create the committed fixture
     - Files owned: everything under `test/fixtures/`.
     - `revivals/fake-pkg/source/package.json`: `"name": "@lich-afterlife/fake-pkg"`, `"version": "1.0.0"`, `"description"`, `"license": "MIT"`, `"main": "index.js"`, `"repository": { "type": "git", "url": "git+https://github.com/VarnikaBajpai4/lich-afterlife.git" }`. `source/index.js` has one line exporting a function.
     - `revivals/fake-pkg/spec/bugfix.md`, `design.md` and `tasks.md`: one short line each.
@@ -101,7 +101,7 @@ Parallel work: task 1 runs first. Tasks 2, 3 and 4 can then run in parallel, bec
     - Confirm the proof and soul files with a `node --input-type=module -e` call using `validateProofReport` and `validateSoul`. Then run `node scripts/check-revival.mjs fake-pkg` with `test/fixtures` as the cwd, `LICH_DIR` pointing at `../lich` as an absolute path, and `GITHUB_REPOSITORY=VarnikaBajpai4/lich-afterlife`. It must exit with code 0. This is a single run, not the test suite.
     - Commit "Add fake-pkg test fixture" and push.
     - _Requirements: 11.2_
-  - [ ] 5.2 Write the end-to-end test
+  - [x] 5.2 Write the end-to-end test
     - Files owned: `test/e2e.test.mjs`. Use `node:test`, `node:assert/strict`, `node:child_process` (`spawnSync`), `node:fs` and `node:os`.
     - Resolve the absolute `LICH_DIR` the same way as `loadCore`, from the repo root, and import Core. If the import fails, fail the test with the Core-load line. Do not skip.
     - Copy `test/fixtures/` with `fs.cpSync` into `good/` and `broken/` inside one `mkdtempSync` folder. In `broken/`, set the `verdict` of `revivals/fake-pkg/proof/1.0.0.json` to `"fail"`. Remove the temporary folder in an `after` hook.
@@ -116,7 +116,7 @@ Parallel work: task 1 runs first. Tasks 2, 3 and 4 can then run in parallel, bec
     - Commit "Add end-to-end test for scripts" and push.
     - _Requirements: 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 11.9_
 
-- [ ] 6. Final check, review and push
+- [-] 6. Final check, review and push
   - Run `npm test` once. If it fails, fix the cause in the owning file and run it one more time at most. Never loop it. A run that only times out is machine load: report it and change no code.
   - Read `git diff main...HEAD` and remove anything the tasks did not ask for. Confirm the diff has no secret or token value, nothing under `../lich` changed (`git -C ../lich status --short` lists no tracked change), every `uses:` line has a 40-character SHA and version comment, and `lich.ref` equals `git -C ../lich rev-parse HEAD`.
   - If anything changed, commit "Tidy afterlife-core scripts and tests" and run `git push -u origin p2/afterlife-core`. Open no pull request, then stop.

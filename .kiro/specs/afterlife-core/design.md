@@ -33,7 +33,7 @@ flowchart LR
 ### File layout
 
 ```
-package.json                 no dependencies, "test": "node --test test/"
+package.json                 no dependencies, "test": "node --test \"test/*.test.mjs\""
 lich.ref                     40-character Lich commit SHA
 scripts/lib.mjs              loadCore, stableJson, compareSemver, isSemver, fail helpers
 scripts/check-revival.mjs    node scripts/check-revival.mjs <package>
@@ -227,7 +227,7 @@ The three extra behaviours stay: 6.3 keeps a bad build from replacing good data,
 
 ## Testing Strategy
 
-The repo has one test file, `test/e2e.test.mjs`, run by `npm test` (`node --test test/`). It has no unit tests and no property-based tests.
+The repo has one test file, `test/e2e.test.mjs`, run by `npm test` (`node --test "test/*.test.mjs"`). It has no unit tests and no property-based tests.
 
 **Fixture** under `test/fixtures/`:
 

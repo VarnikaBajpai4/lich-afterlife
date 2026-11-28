@@ -160,7 +160,7 @@ The scripts load `@lich/core` from a local checkout of the Lich repo. They have 
 
 #### Acceptance Criteria
 
-1. THE Afterlife_Repo SHALL have a root `package.json` with no dependencies and the script `"test": "node --test test/"`.
+1. THE Afterlife_Repo SHALL have a root `package.json` with no dependencies and the script `"test": "node --test \"test/*.test.mjs\""`.
 2. THE Afterlife_Repo SHALL hold a committed fixture under `test/fixtures/` for `fake-pkg` version 1.0.0 fixing 0.9.0, with source, spec, Proof_Report, one soul and History_File.
 3. WHEN the E2E_Test runs, THE E2E_Test SHALL copy the fixture into a temporary folder as one good copy and one broken copy whose Proof_Report `verdict` is `"fail"`.
 4. WHEN the E2E_Test runs the Check_Script on the good copy, THE E2E_Test SHALL expect exit code 0.

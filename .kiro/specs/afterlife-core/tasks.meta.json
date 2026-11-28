@@ -1,0 +1,126 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Add the root package, lich.ref and the shared helper module": [
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882343797
+      },
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882354076
+      },
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882428201
+      }
+    ],
+    "2. Write the check script": [
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882343889
+      },
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882433789
+      },
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882602333
+      }
+    ],
+    "3. Write the catalogue script": [
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882343911
+      },
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882434727
+      },
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882602375
+      }
+    ],
+    "4. Write the check and publish workflows": [
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882343931
+      },
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882435310
+      },
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882602409
+      }
+    ],
+    "5.1 Create the committed fixture": [
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882343958
+      },
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882607950
+      },
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882741155
+      }
+    ],
+    "5.2 Write the end-to-end test": [
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882343982
+      },
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882746549
+      },
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882850521
+      }
+    ],
+    "6. Final check, review and push": [
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882344003
+      },
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882850700
+      }
+    ],
+    "5. Add the fixture and the end-to-end test": [
+      {
+        "executionId": "56a23bf3-dcd2-4351-84a7-ae67efbfef24",
+        "chatSessionId": "sess_45c768ae-dda9-4534-8efe-5ef380e37bfc",
+        "timestamp": 1795882850605
+      }
+    ]
+  }
+}
