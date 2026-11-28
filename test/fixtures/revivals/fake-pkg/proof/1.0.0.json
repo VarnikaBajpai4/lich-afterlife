@@ -1,0 +1,56 @@
+{
+  "formatVersion": 1,
+  "package": "fake-pkg",
+  "oldVersion": "0.9.0",
+  "fix": {
+    "kind": "revive",
+    "name": "@lich-afterlife/fake-pkg",
+    "version": "1.0.0"
+  },
+  "deadReasons": [
+    {
+      "kind": "deprecated",
+      "rule": "the revival may drop the deprecation warning"
+    }
+  ],
+  "advisories": [],
+  "souls": [
+    {
+      "checksum": "fe3b5224160ad4f54bd1736ab9e9989e1f4947a34509a83b801737670c10bd35",
+      "projectId": "demo-app",
+      "env": {
+        "node": "22.12.0",
+        "platform": "linux",
+        "locale": "en-GB",
+        "timeZone": "Europe/London"
+      },
+      "replayed": 1,
+      "matched": 1,
+      "allMatched": true
+    }
+  ],
+  "totals": {
+    "recordedReplayed": 1,
+    "recordedMatched": 1,
+    "variantsRun": 0,
+    "variantsMatched": 0
+  },
+  "seed": {
+    "policy": "fixed",
+    "commitment": "31d901630583a241340869761a8db973a316c1cb70118f9117c6fc71019a0671",
+    "value": "fake-pkg-fixture-seed"
+  },
+  "failures": [],
+  "mutation": {
+    "status": "not run",
+    "weakProof": false
+  },
+  "safety": [],
+  "specRef": "revivals/fake-pkg/spec/",
+  "aiCredits": 0,
+  "startedAt": "2025-01-01T00:00:00.000Z",
+  "endedAt": "2025-01-01T00:00:00.000Z",
+  "stepMs": {},
+  "notProvable": [],
+  "verdict": "pass"
+}

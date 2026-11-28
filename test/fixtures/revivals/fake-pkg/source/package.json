@@ -1,0 +1,11 @@
+{
+  "name": "@lich-afterlife/fake-pkg",
+  "version": "1.0.0",
+  "description": "Test fixture revival of fake-pkg.",
+  "license": "MIT",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VarnikaBajpai4/lich-afterlife.git"
+  }
+}
