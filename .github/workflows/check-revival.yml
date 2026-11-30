@@ -39,6 +39,16 @@ jobs:
           token: ${{ secrets.LICH_READ_TOKEN }}
           persist-credentials: false
 
+      # The checker replays every call on two Node majors: 24 first, kept as
+      # LICH_NEXT_NODE, then 22, which stays on the PATH.
+      - name: Set up the next Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Keep the next Node
+        run: echo "LICH_NEXT_NODE=$(node -p process.execPath)" >> "$GITHUB_ENV"
+
       - name: Set up Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -114,31 +124,44 @@ jobs:
           }
           [ -f "$bin" ] || not_run
 
-          # At some lich commits `check` takes no soul argument, so read the
-          # usage line before deciding how to call it.
-          usage="$(node "$bin" check --help | grep -m 1 '^Usage:' | sed 's/\[options\]//' || true)"
-          if ! printf '%s' "$usage" | grep -Eq '[<[]'; then
-            rc=0
-            node "$bin" check || rc=$?
-            [ "$rc" -eq 3 ] && not_run
-            exit "$rc"
-          fi
-
+          # Every soul of the package is replayed against the old version and
+          # the revival in one run. The pins and the attack inputs sit beside
+          # the proof report for the same revival version.
           failed=0
           while IFS= read -r pkg; do
             [ -n "$pkg" ] || continue
-            folder="$(PKG="$pkg" node --input-type=module -e '
+            dir="$(PKG="$pkg" node --input-type=module -e '
+              import { loadCore } from "./scripts/lib.mjs";
+              const core = await loadCore();
+              console.log(core.revivalDir(process.env.PKG));
+            ')"
+            souls="$(PKG="$pkg" node --input-type=module -e '
               import { loadCore } from "./scripts/lib.mjs";
               const core = await loadCore();
               console.log(core.soulPath(process.env.PKG, "x").slice(0, -"x.json".length));
             ')"
-            [ -d "$folder" ] || continue
-            for soul in "$folder"*.json; do
-              [ -f "$soul" ] || continue
-              rc=0
-              node "$bin" check "$soul" || rc=$?
-              [ "$rc" -eq 3 ] && not_run
-              [ "$rc" -eq 0 ] || failed=1
-            done
+            [ -f "${dir}source/package.json" ] || continue
+            version="$(node -p 'require(process.argv[1]).version' "./${dir}source/package.json")"
+            set -- "$souls"*.json
+            if [ ! -f "$1" ]; then
+              echo "$pkg: no souls to replay" >> "$GITHUB_STEP_SUMMARY"
+              failed=1
+              continue
+            fi
+            pins="${dir}pins/${version}.json"
+            if [ ! -f "$pins" ]; then
+              echo "$pkg: $pins is missing, so the old version cannot be installed for the replay" >> "$GITHUB_STEP_SUMMARY"
+              failed=1
+              continue
+            fi
+            attack="${dir}attacks/${version}.json"
+            extra=""
+            [ -f "$attack" ] && extra="--attack $attack"
+            rc=0
+            # shellcheck disable=SC2086
+            node "$bin" check "$pkg" --new "${dir}source" --soul "$@" --pins "$pins" $extra \
+              --next-node "$LICH_NEXT_NODE" || rc=$?
+            [ "$rc" -eq 3 ] && not_run
+            [ "$rc" -eq 0 ] || failed=1
           done <<< "$NAMES"
           exit "$failed"
