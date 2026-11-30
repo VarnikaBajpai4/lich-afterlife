@@ -100,7 +100,7 @@ jobs:
             fi
             if [ "$rc" -eq 0 ] && [ -n "$out" ]; then
               echo "publishing $name@$version"
-              (cd "$dir" && npm publish --provenance --access public)
+              (cd "$dir" && npm publish --provenance --access public --ignore-scripts)
             else
               echo "$name is new and needs a token for its first publish"
               new_dirs="$new_dirs$dir"$'\n'
@@ -126,7 +126,7 @@ jobs:
           while IFS= read -r dir; do
             [ -n "$dir" ] || continue
             echo "first publish from $dir"
-            (cd "$dir" && npm publish --provenance --access public)
+            (cd "$dir" && npm publish --provenance --access public --ignore-scripts)
           done <<< "$NEW_DIRS"
 
       - name: Build catalogue
