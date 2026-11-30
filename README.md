@@ -54,10 +54,10 @@ Souls arrive the same way. When a public project starts using a revival, its CI 
 
 | Workflow | Runs when | Job |
 |---|---|---|
-| `check-revival.yml` | A pull request adds or changes a revival | Validates the files, runs the checker against every soul, checks the spec |
+| `check-revival.yml` | A pull request adds or changes a revival, and every night | Validates the files and runs the checker against every soul; the nightly run replays every soul against every revival |
 | `accept-soul.yml` | A pull request adds a soul | Verifies it came from a real CI run, replays it, merges |
 | `publish.yml` | A merge to `main` | `npm publish --provenance` with trusted publishing (no stored token), then rebuilds `catalogue/` |
-| `nightly.yml` | Every night | Replays every soul against every revival, rechecks advisories, refreshes `cache/`, updates each revival's status |
+| `nightly.yml` | Every night | Rechecks advisories, refreshes `cache/`, updates each revival's status |
 
 The workflows run `lich-cli`, the same engine users run in their own CI, so a check here gives the same answer as a check in a user's repo.
 
