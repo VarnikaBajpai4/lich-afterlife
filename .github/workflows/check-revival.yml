@@ -5,6 +5,11 @@ on:
     paths:
       - "revivals/**"
       - "souls/**"
+  # Every night every soul is replayed against every revival, so a revival that
+  # a new soul or a new Node release breaks shows up without waiting for a PR.
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -61,15 +66,21 @@ jobs:
           npx tsc -b packages/core/tsconfig.build.json
           npm run build --workspace lich-cli
 
-      - name: Find changed packages
+      - name: Find the packages to check
         id: changed
         working-directory: afterlife
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EVENT: ${{ github.event_name }}
         run: |
-          segments="$(git diff --name-only "$BASE_SHA...HEAD" \
-            | sed -nE 's#^(revivals|souls)/([^/]+)/.*#\2#p' \
-            | sort -u)"
+          if [ "$EVENT" = "pull_request" ]; then
+            segments="$(git diff --name-only "$BASE_SHA...HEAD" \
+              | sed -nE 's#^(revivals|souls)/([^/]+)/.*#\2#p' \
+              | sort -u)"
+          else
+            # The nightly run and a manual run check every package.
+            segments="$(find revivals souls -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | sort -u)"
+          fi
           names=""
           while IFS= read -r seg; do
             [ -n "$seg" ] || continue
