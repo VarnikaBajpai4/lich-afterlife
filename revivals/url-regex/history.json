@@ -2,7 +2,7 @@
   "versions": [
     {
       "version": "1.0.0",
-      "fixes": "CVE-2020-7661 (GHSA-v4rh-8p82-6h5w): regular expression denial of service. The host pattern no longer nests quantifiers, so a long crafted input takes milliseconds instead of hanging."
+      "fixes": "5.0.0"
     }
   ],
   "deadReasons": [
@@ -11,7 +11,9 @@
       "advisories": [
         {
           "id": "GHSA-v4rh-8p82-6h5w",
-          "aliases": ["CVE-2020-7661"],
+          "aliases": [
+            "CVE-2020-7661"
+          ],
           "severity": "HIGH",
           "range": "<=5.0.0",
           "fixed": "none"
