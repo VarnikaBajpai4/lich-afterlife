@@ -1,0 +1,44 @@
+{
+  "name": "@lich-afterlife/useragent",
+  "version": "1.0.0",
+  "description": "useragent 2.3.0 with GHSA-mgfv-m47x-4wqp fixed, proven against the calls real projects make. Revived by Lich.",
+  "author": "Arnout Kazemier",
+  "main": "./index.js",
+  "keywords": [
+    "agent",
+    "browser",
+    "browserscope",
+    "os",
+    "parse",
+    "parser",
+    "ua",
+    "ua-parse",
+    "ua-parser",
+    "user agent",
+    "user",
+    "user-agent",
+    "useragent",
+    "version"
+  ],
+  "maintainers": [
+    {
+      "name": "Arnout Kazemier",
+      "email": "info@3rd-Eden.com",
+      "web": "http://www.3rd-Eden.com"
+    }
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VarnikaBajpai4/lich-afterlife.git",
+    "directory": "revivals/useragent/source"
+  },
+  "pre-commit": [
+    "test",
+    "update"
+  ],
+  "dependencies": {
+    "lru-cache": "4.1.x",
+    "tmp": "0.0.x"
+  }
+}

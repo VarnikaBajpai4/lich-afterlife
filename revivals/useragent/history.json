@@ -1,0 +1,28 @@
+{
+  "versions": [
+    {
+      "version": "1.0.0",
+      "fixes": "Fixes GHSA-mgfv-m47x-4wqp. 2 of 2 recorded calls match. Revived by Kiro with the Lich Power in Pratham2994/lich-test-patient (commit 4fb3b19)."
+    }
+  ],
+  "deadReasons": [
+    {
+      "kind": "advisory",
+      "advisories": [
+        {
+          "id": "GHSA-mgfv-m47x-4wqp",
+          "aliases": [
+            "CVE-2020-26311"
+          ],
+          "severity": "MODERATE",
+          "range": ">=0 <=2.3.0",
+          "fixed": "none"
+        }
+      ]
+    },
+    {
+      "kind": "stale",
+      "lastRelease": "2018-01-30T00:08:10.984Z"
+    }
+  ]
+}

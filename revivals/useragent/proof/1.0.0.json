@@ -1,0 +1,170 @@
+{
+  "formatVersion": 1,
+  "package": "useragent",
+  "oldVersion": "2.3.0",
+  "fix": {
+    "kind": "revive",
+    "name": "useragent",
+    "version": "2.3.0",
+    "sha256": "ef2241358551f39da5968ec9f3b7eb403bb68718a69a97899529d00ff202b860"
+  },
+  "deadReasons": [],
+  "advisories": [
+    {
+      "advisoryId": "GHSA-mgfv-m47x-4wqp",
+      "attackInputsRun": 2,
+      "attackInputsSafe": 2,
+      "status": "pass",
+      "slowInput": true,
+      "timingTolerance": 1.5,
+      "attackTimings": [
+        {
+          "input": {
+            "t": "string",
+            "v": "Mozilla/5.0 (XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX) Gecko/20100101 Firefox/77.0"
+          },
+          "oldMs": 21.388400000000004,
+          "newMs": 4.5655,
+          "oldGrowth": "polynomial",
+          "growth": "polynomial"
+        },
+        {
+          "input": {
+            "t": "string",
+            "v": "Mozilla/5.0 (XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX) Gecko/20100101 Firefox/77.0 Spider"
+          },
+          "oldMs": 42.49459999999999,
+          "newMs": 5.609999999999999,
+          "oldGrowth": "polynomial",
+          "growth": "polynomial"
+        }
+      ]
+    }
+  ],
+  "nodeCompat": {
+    "currentNode": "24.18.0",
+    "nextNode": "22.23.5",
+    "currentReplayed": 2,
+    "currentMatched": 2,
+    "nextReplayed": 2,
+    "nextMatched": 2
+  },
+  "souls": [
+    {
+      "checksum": "cb6ccc92991f207c8502c6862bfba287f5d91537022af185c1ae6b07d846062a",
+      "env": {
+        "node": "24.18.0",
+        "platform": "win32",
+        "locale": "en-IN",
+        "timeZone": "Asia/Calcutta"
+      },
+      "replayed": 2,
+      "matched": 2,
+      "allMatched": true
+    }
+  ],
+  "totals": {
+    "recordedReplayed": 2,
+    "recordedMatched": 2,
+    "variantsRun": 0,
+    "variantsMatched": 0
+  },
+  "seed": {
+    "policy": "none",
+    "commitment": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "value": ""
+  },
+  "failures": [],
+  "mutation": {
+    "status": "run",
+    "mutantsRun": 12,
+    "mutantsCaught": 2,
+    "weakProof": false
+  },
+  "safety": [
+    {
+      "name": "redos",
+      "status": "pass",
+      "detail": "1390 expressions checked, 10 flagged, none hung"
+    },
+    {
+      "name": "no-eval",
+      "status": "pass",
+      "detail": "6 own files checked, no eval, Function, vm or string timer"
+    },
+    {
+      "name": "no-network",
+      "status": "pass",
+      "detail": "the in-process Network_Guard saw no network attempt during replay"
+    },
+    {
+      "name": "no-new-deps",
+      "status": "pass",
+      "detail": "no dependency added and no install script, 2 dependencies on the old version"
+    },
+    {
+      "name": "licence",
+      "status": "pass",
+      "detail": "license field unchanged (\"MIT\") and LICENSE present"
+    },
+    {
+      "name": "speed",
+      "status": "pass",
+      "detail": "replay time within 1.5 times the old version (old 1.8 ms, new 1.8 ms)"
+    },
+    {
+      "name": "node-versions",
+      "status": "pass",
+      "detail": "2 of 2 calls match on Node 22.23.5"
+    }
+  ],
+  "aiCredits": 0,
+  "startedAt": "2026-12-04T16:57:02.996Z",
+  "endedAt": "2026-12-04T17:00:18.443Z",
+  "stepMs": {
+    "install": 540.1784999999218,
+    "replay": 126.72720000008121,
+    "ext:redos": 1580.778199999826,
+    "ext:no-eval": 16.73769999993965,
+    "ext:no-network": 0.015099999960511923,
+    "ext:no-new-deps": 0.02090000011958182,
+    "ext:licence": 0.22299999999813735,
+    "ext:speed": 0.014500000048428774,
+    "ext:node-versions": 179.25800000014715,
+    "ext:advisories": 192998.24300000002,
+    "report": 0.09429999999701977
+  },
+  "notProvable": [
+    {
+      "reason": "unsupported",
+      "detail": "cb6ccc92991f207c8502c6862bfba287f5d91537022af185c1ae6b07d846062a: The class Agent has a getter on its prototype chain, and getter reads are not recorded yet",
+      "call": 0
+    },
+    {
+      "reason": "unsupported",
+      "detail": "cb6ccc92991f207c8502c6862bfba287f5d91537022af185c1ae6b07d846062a: The class Agent has a getter on its prototype chain, and getter reads are not recorded yet",
+      "call": 1
+    },
+    {
+      "reason": "unsupported",
+      "detail": "cb6ccc92991f207c8502c6862bfba287f5d91537022af185c1ae6b07d846062a: The class Agent has a getter on its prototype chain, and getter reads are not recorded yet",
+      "call": 2
+    },
+    {
+      "reason": "unsupported",
+      "detail": "cb6ccc92991f207c8502c6862bfba287f5d91537022af185c1ae6b07d846062a: The class Agent has a getter on its prototype chain, and getter reads are not recorded yet",
+      "call": 3
+    },
+    {
+      "reason": "unsupported",
+      "detail": "cb6ccc92991f207c8502c6862bfba287f5d91537022af185c1ae6b07d846062a: The class Agent has a getter on its prototype chain, and getter reads are not recorded yet",
+      "call": 4
+    },
+    {
+      "reason": "unsupported",
+      "detail": "cb6ccc92991f207c8502c6862bfba287f5d91537022af185c1ae6b07d846062a: The class Agent has a getter on its prototype chain, and getter reads are not recorded yet",
+      "call": 6
+    }
+  ],
+  "verdict": "pass"
+}
