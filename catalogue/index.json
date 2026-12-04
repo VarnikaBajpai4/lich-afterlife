@@ -1,4 +1,12 @@
 {
   "formatVersion": 1,
-  "items": []
+  "items": [
+    {
+      "alive": true,
+      "entry": "catalogue/entries/url-regex.json",
+      "latestVersion": "1.0.0",
+      "original": "url-regex",
+      "revival": "@lich-afterlife/url-regex"
+    }
+  ]
 }

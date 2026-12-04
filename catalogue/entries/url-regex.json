@@ -1,0 +1,35 @@
+{
+  "alive": true,
+  "deadReasons": [
+    {
+      "advisories": [
+        {
+          "aliases": [
+            "CVE-2020-7661"
+          ],
+          "fixed": "none",
+          "id": "GHSA-v4rh-8p82-6h5w",
+          "range": "<=5.0.0",
+          "severity": "HIGH"
+        }
+      ],
+      "kind": "advisory"
+    },
+    {
+      "kind": "stale",
+      "lastRelease": "2019-04-21T13:40:03.628Z"
+    }
+  ],
+  "formatVersion": 1,
+  "lastCheckedAt": "2026-12-03T17:53:08.275Z",
+  "original": "url-regex",
+  "passingProjects": 1,
+  "revival": "@lich-afterlife/url-regex",
+  "versions": [
+    {
+      "fixes": "CVE-2020-7661 (GHSA-v4rh-8p82-6h5w): regular expression denial of service. The host pattern no longer nests quantifiers, so a long crafted input takes milliseconds instead of hanging.",
+      "proofReport": "revivals/url-regex/proof/1.0.0.json",
+      "version": "1.0.0"
+    }
+  ]
+}
