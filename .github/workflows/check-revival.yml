@@ -59,6 +59,10 @@ jobs:
         with:
           node-version: 22
 
+      # A soul replays on the Node major it was recorded on, so keep 22 too.
+      - name: Keep Node 22
+        run: echo "LICH_NODE_22=$(node -p process.execPath)" >> "$GITHUB_ENV"
+
       - name: Build lich core and cli
         working-directory: lich
         run: |
@@ -168,11 +172,22 @@ jobs:
             attack="${dir}attacks/${version}.json"
             extra=""
             [ -f "$attack" ] && extra="--attack $attack"
-            rc=0
-            # shellcheck disable=SC2086
-            node "$bin" check "$pkg" --new "${dir}source" --soul "$@" --pins "$pins" $extra \
-              --next-node "$LICH_NEXT_NODE" || rc=$?
-            [ "$rc" -eq 3 ] && not_run
-            [ "$rc" -eq 0 ] || failed=1
+            # Each soul replays on the Node major it was recorded on (22 or 24);
+            # the other major is the second check.
+            for soul in "$@"; do
+              major="$(node -p 'String(require(process.argv[1]).env.node).split(".")[0]' "./$soul")"
+              if [ "$major" = "24" ]; then
+                main="$LICH_NEXT_NODE"; other="$LICH_NODE_22"
+              else
+                main="$LICH_NODE_22"; other="$LICH_NEXT_NODE"
+              fi
+              echo "$pkg: replaying $soul on Node $major"
+              rc=0
+              # shellcheck disable=SC2086
+              "$main" "$bin" check "$pkg" --new "${dir}source" --soul "$soul" --pins "$pins" $extra \
+                --next-node "$other" || rc=$?
+              [ "$rc" -eq 3 ] && not_run
+              [ "$rc" -eq 0 ] || failed=1
+            done
           done <<< "$NAMES"
           exit "$failed"
