@@ -1,0 +1,35 @@
+{
+  "alive": true,
+  "deadReasons": [
+    {
+      "advisories": [
+        {
+          "aliases": [
+            "CVE-2020-26311"
+          ],
+          "fixed": "none",
+          "id": "GHSA-mgfv-m47x-4wqp",
+          "range": ">=0 <=2.3.0",
+          "severity": "MODERATE"
+        }
+      ],
+      "kind": "advisory"
+    },
+    {
+      "kind": "stale",
+      "lastRelease": "2018-01-30T00:08:10.984Z"
+    }
+  ],
+  "formatVersion": 1,
+  "lastCheckedAt": "2026-12-04T17:00:18.443Z",
+  "original": "useragent",
+  "passingProjects": 1,
+  "revival": "@lich-afterlife/useragent",
+  "versions": [
+    {
+      "fixes": "Fixes GHSA-mgfv-m47x-4wqp. 2 of 2 recorded calls match. Revived by Kiro with the Lich Power in Pratham2994/lich-test-patient (commit 4fb3b19).",
+      "proofReport": "revivals/useragent/proof/1.0.0.json",
+      "version": "1.0.0"
+    }
+  ]
+}

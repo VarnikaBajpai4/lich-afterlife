@@ -7,6 +7,13 @@
       "latestVersion": "1.0.1",
       "original": "url-regex",
       "revival": "@lich-afterlife/url-regex"
+    },
+    {
+      "alive": true,
+      "entry": "catalogue/entries/useragent.json",
+      "latestVersion": "1.0.0",
+      "original": "useragent",
+      "revival": "@lich-afterlife/useragent"
     }
   ]
 }
