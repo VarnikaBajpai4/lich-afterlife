@@ -21,15 +21,20 @@
     }
   ],
   "formatVersion": 1,
-  "lastCheckedAt": "2026-12-03T17:53:08.275Z",
+  "lastCheckedAt": "2026-12-04T17:00:48.263Z",
   "original": "url-regex",
   "passingProjects": 1,
   "revival": "@lich-afterlife/url-regex",
   "versions": [
     {
-      "fixes": "CVE-2020-7661 (GHSA-v4rh-8p82-6h5w): regular expression denial of service. The host pattern no longer nests quantifiers, so a long crafted input takes milliseconds instead of hanging.",
+      "fixes": "5.0.0",
       "proofReport": "revivals/url-regex/proof/1.0.0.json",
       "version": "1.0.0"
+    },
+    {
+      "fixes": "5.0.0",
+      "proofReport": "revivals/url-regex/proof/1.0.1.json",
+      "version": "1.0.1"
     }
   ]
 }

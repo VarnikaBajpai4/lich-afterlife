@@ -4,7 +4,7 @@
     {
       "alive": true,
       "entry": "catalogue/entries/url-regex.json",
-      "latestVersion": "1.0.0",
+      "latestVersion": "1.0.1",
       "original": "url-regex",
       "revival": "@lich-afterlife/url-regex"
     }
