@@ -68,11 +68,15 @@ jobs:
           npm ci
           npx tsc -b packages/core/tsconfig.build.json
 
-      # Publishes versions of packages that already exist on npm, with no
-      # token, so trusted publishing applies. New packages are passed on.
+      # Publishes versions of packages that already exist on npm. npm uses
+      # trusted publishing when the package has one and falls back to
+      # NPM_TOKEN when it does not, so no package waits for a manual setup.
+      # New packages are passed on.
       - name: Publish existing packages
         id: existing
         working-directory: afterlife
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           new_dirs=""
           for manifest in revivals/*/source/package.json; do
