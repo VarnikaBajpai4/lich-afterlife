@@ -199,3 +199,27 @@ jobs:
             done
           done <<< "$NAMES"
           exit "$failed"
+
+  # A pull request the Lich app opened (a soul, and the revival when the revive brought one)
+  # merges itself once every check above passed, then the publish runs. A merge made with the
+  # workflow token starts no push workflow, so publish.yml is started by hand here.
+  merge-app-pull:
+    needs: check-revival
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.user.login == 'lich-afterlife[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - name: Merge and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh pr merge "$PR" --repo "$REPO" --squash
+          gh workflow run publish.yml --repo "$REPO" --ref main
