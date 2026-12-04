@@ -187,7 +187,15 @@ jobs:
               "$main" "$bin" check "$pkg" --new "${dir}source" --soul "$soul" --pins "$pins" $extra \
                 --next-node "$other" || rc=$?
               [ "$rc" -eq 3 ] && not_run
-              [ "$rc" -eq 0 ] || failed=1
+              if [ "$rc" -ne 0 ]; then
+                failed=1
+                # Say which rule failed: the summary line gives only the verdict.
+                node -e '
+                  const r = require(process.argv[1]);
+                  for (const s of r.safety) if (s.status !== "pass") console.log(`safety ${s.name}: ${s.status}, ${s.detail ?? ""}`);
+                  for (const a of r.advisories) if (a.status !== "pass") console.log(`advisory ${a.advisoryId}: ${a.status}`);
+                ' "$PWD/.lich/reports/$(basename "$dir").json" || true
+              fi
             done
           done <<< "$NAMES"
           exit "$failed"
