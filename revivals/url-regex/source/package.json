@@ -1,0 +1,34 @@
+{
+  "name": "@lich-afterlife/url-regex",
+  "version": "1.0.0",
+  "description": "url-regex 5.0.0 with CVE-2020-7661 (regular expression denial of service) fixed, proven against the calls real projects make. Revived by Lich.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VarnikaBajpai4/lich-afterlife.git",
+    "directory": "revivals/url-regex/source"
+  },
+  "homepage": "https://lich-teal.vercel.app",
+  "author": {
+    "name": "Kevin Mårtensson",
+    "email": "kevinmartensson@gmail.com",
+    "url": "https://github.com/kevva"
+  },
+  "engines": {
+    "node": ">=8"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "keywords": [
+    "regex",
+    "string",
+    "url",
+    "lich-afterlife"
+  ],
+  "dependencies": {
+    "ip-regex": "^4.1.0",
+    "tlds": "^1.203.0"
+  }
+}
