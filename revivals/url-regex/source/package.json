@@ -1,6 +1,6 @@
 {
   "name": "@lich-afterlife/url-regex",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "url-regex 5.0.0 with CVE-2020-7661 (regular expression denial of service) fixed, proven against the calls real projects make. Revived by Lich.",
   "license": "MIT",
   "repository": {
