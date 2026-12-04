@@ -2,7 +2,7 @@
 
 The shared home of revived npm packages. Each one is a fixed copy of a dead package, published to npm as `@lich-afterlife/<name>`, with proof that the fix keeps the old behavior.
 
-Video: https://youtu.be/ (link added after upload)
+Video: https://youtu.be/pqwUN3kwHMA
 
 This repo is the store behind [Lich](https://github.com/Pratham2994/lich). It is built to run without a person in the loop: a pull request that passes the checks merges itself and publishes itself.
 
